@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class User {
 
-  private long userId;
+  private Integer  userId;
   private String account;
   private String password;
   private String email;
@@ -20,9 +20,9 @@ public class User {
   private String name;
   private LocalDateTime updateTime;
   private LocalDateTime createTime;
-  private long roleId;
-  private long status;
-  private long delFlag;
+  private Integer roleId;
+  private Integer status;
+  private Integer delFlag;
   private String remark;
 
 }
