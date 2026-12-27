@@ -45,23 +45,23 @@ public class LoginController {
             loginVO.setId(user.getUserId());
             loginVO.setAccount(user.getAccount());
             loginVO.setName(user.getName());
-            String role_name=new String();
-
-            if(user.getRoleId() == 1){
-                role_name="管理员";
-            }
-            else if(user.getRoleId() == 2){
-                role_name="商家";
-            }
-            else{
-                role_name="用户";
-            }
-            loginVO.setRole_name(role_name);
+//            String role_name=new String();
+//
+//            if(user.getRoleId() == 1){
+//                role_name="管理员";
+//            }
+//            else if(user.getRoleId() == 2){
+//                role_name="商家";
+//            }
+//            else{
+//                role_name="用户";
+//            }
+            loginVO.setRole_name(user.getRoleId());
             Map<String,Object> claims = new HashMap<>();
             claims.put(JwtClaimsConstant.ACCOUNT,user.getAccount());
             claims.put(JwtClaimsConstant.NAME,user.getName());
 
-            claims.put(JwtClaimsConstant.ROLE_ID,role_name);
+            claims.put(JwtClaimsConstant.ROLE_ID,user.getRoleId());
 
 
             claims.put(JwtClaimsConstant.USER_ID,user.getUserId());
