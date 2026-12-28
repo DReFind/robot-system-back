@@ -67,16 +67,41 @@ public class MinioTemplate {
      * @param objectName
      * @param stream
      */
-    public void putObject(String bucketName, String objectName, InputStream stream) throws ServerException, InsufficientDataException, ErrorResponseException, IOException, NoSuchAlgorithmException, InvalidKeyException, InvalidResponseException, XmlParserException, InternalException {
-        //createBucket(bucketName);
+//    public void putObject(String bucketName, String objectName, InputStream stream) throws ServerException, InsufficientDataException, ErrorResponseException, IOException, NoSuchAlgorithmException, InvalidKeyException, InvalidResponseException, XmlParserException, InternalException {
+//        //createBucket(bucketName);
+//        this.minioClient.putObject(
+//                PutObjectArgs.builder()
+//                        .bucket(bucketName)
+//                        .object(objectName)
+//                        .stream(stream, fileSize, -1)
+//                        .build());
+//    }
+    /**
+     * 上传文件
+     *
+     * @param bucketName Bucket名称
+     * @param objectName 文件名称
+     * @param stream     文件输入流
+     * @param fileSize   文件大小（字节）
+     */
+    public void putObject(String bucketName,
+                          String objectName,
+                          InputStream stream,
+                          long fileSize)
+            throws ServerException, InsufficientDataException,
+            ErrorResponseException, IOException,
+            NoSuchAlgorithmException, InvalidKeyException,
+            InvalidResponseException, XmlParserException,
+            InternalException {
+
         this.minioClient.putObject(
                 PutObjectArgs.builder()
                         .bucket(bucketName)
                         .object(objectName)
-                        .stream(stream, stream.available(), -1)
-                        .build());
+                        .stream(stream, fileSize, -1)
+                        .build()
+        );
     }
-
     /**
      * 删除文件
      * @param bucketName
