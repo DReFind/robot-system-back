@@ -16,6 +16,11 @@ public class Product {
   private long categoryId;
   private long merchantId;
   private String productCode;
+  private String brand;
+  private String model;
+  private String batteryLife;
+  private String loadCapacity;
+  private String ScreenSize;
   private double price;
   private long stock;
   private long sales;

@@ -46,7 +46,8 @@ public class FileUploadServiceImpl implements FileUploadService {
             }
             //判断文件后缀是否不正确
             String suffix=fileName.substring(fileName.lastIndexOf("."));
-            if(!suffix.equals("product")&&!suffix.equals("head-image")){
+            if(!suffix.equals(".jpg")&&!suffix.equals(".jpeg")&&!suffix.equals(".png")&&!suffix.equals(".gif")){
+                System.out.println("文件后缀为："+suffix);
                 throw new IllegalArgumentException("文件后缀错误");
             }
             //判断文件大小是否超过100MB
@@ -54,7 +55,7 @@ public class FileUploadServiceImpl implements FileUploadService {
                 throw new IllegalArgumentException("文件大小不能超过100MB");
             }
             //上传文件到minio
-            String FName= UUID.randomUUID().toString();
+            String FName= UUID.randomUUID().toString()+suffix;
             //生成minio对象名字
             String ObjectName= "head-image"+"/"+FName;
             //上传文件到minio
@@ -70,6 +71,7 @@ public class FileUploadServiceImpl implements FileUploadService {
                 String url=minioTemplate.getObjectURL(bucketName,ObjectName);
                 FileUploadVO fileUploadVO=new FileUploadVO();
                 fileUploadVO.setFileName(FName);
+
                 fileUploadVO.setUrl(url);
                 fileUploadVO.setObjectName(ObjectName);
                 return fileUploadVO;

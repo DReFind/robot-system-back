@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="robot.systemback.mapper.user.IndexMapper">
+
+
+    <select id="lunbo" resultType="robot.systemback.pojo.vo.BannerVO">
+        select id,image_url,status,def_flag from banner where status = 1 and def_flag = 1
+    </select>
+    <select id="product" resultType="robot.systemback.pojo.vo.UserIndexProductVO">
+        select id,product_name,category_id,product_code,price,
+               stock,product.sales,product.cover_image,product.description
+        ,specifications,product.status,product.def_flag,brand,battery_life,load_capacity,screen_size,model
+        from product
+        where status = 1 and def_flag = 1
+    </select>
+    <select id="userIndexProductDetail" resultType="robot.systemback.pojo.vo.UserIndexProductDetailVO">
+        select id, brand,battery_life,load_capacity,screen_size,model from product
+        where status = 1 and def_flag = 1
+        and id = #{id}
+
+    </select>
+    <select id="productPhoto" resultType="robot.systemback.pojo.vo.UserIndexProductPhotoVO"
+            parameterType="java.lang.Integer">
+        select id,cover_image,status,def_flag from product
+        where id = #{id} and status = 1 and def_flag = 1
+    </select>
+</mapper>

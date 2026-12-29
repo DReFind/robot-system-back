@@ -24,7 +24,11 @@ public class FileUploadController {
     {
         log.info("文件上传");
         FileUploadVO fileUploadVO = fileUploadService.uploadFile(file, type);
+        if(fileUploadVO == null){
+            log.error("文件上传失败");
+            throw new RuntimeException("文件上传失败");
+        }
         return fileUploadVO;
-
+/// TODO 管理员端需要写一个上传轮播图的接口
     }
 }

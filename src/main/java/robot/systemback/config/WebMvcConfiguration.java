@@ -24,9 +24,7 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
     private JwtTokenInterceptor jwtTokenInterceptor;
 
     /**
-     * TODO 仍需解决 "/favicon.ico"拦截问题
-     * TODO "/.well-known/appspecific/com.chrome.devtools.json"解决了上述"/favicon.ico"报401错误的问题，但是仍不知道错误原理
-     * @param registry
+      * @param registry
      */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
@@ -43,6 +41,7 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
                         "/swagger-resources/**",  // Swagger 资源
                         "/webjars/**",            // WebJars 资源
                         "/error",
+                        "/user/index/lunbo",
                         "/.well-known/appspecific/com.chrome.devtools.json"
 //                        "/static/**",             // 所有静态资源
 //                        "/css/**",                // CSS 文件
