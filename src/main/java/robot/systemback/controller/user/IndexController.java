@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import robot.systemback.pojo.vo.BannerVO;
+import robot.systemback.pojo.vo.UserIndexProductDetailVO;
 import robot.systemback.pojo.vo.UserIndexProductPhotoVO;
 import robot.systemback.pojo.vo.UserIndexProductVO;
 import robot.systemback.result.Result;
@@ -51,7 +52,7 @@ public class IndexController {
     }
     //获取商品详细的图片
     @GetMapping("/productPhoto")
-    @Operation(summary = "获取商品详细的图片")
+    @Operation(summary = "根据Id获取商品详细的图片")
     public Result<UserIndexProductPhotoVO> productPhoto(@RequestParam Integer id) {
         log.info("获取商品详细的图片");
         UserIndexProductPhotoVO userIndexProductPhotoVOList = indexService.productPhoto(id);
@@ -61,5 +62,20 @@ public class IndexController {
         }
         return Result.success(userIndexProductPhotoVOList);
     }
-
+    //根据Id显示商品的详细
+    @GetMapping("/productDetail")
+    @Operation(summary = "根据Id显示商品的详细")
+    public Result<UserIndexProductDetailVO> productDetail(@RequestParam Integer id) {
+        log.info("根据Id显示商品的详细");
+        UserIndexProductDetailVO userIndexProductDetailVOList = indexService.productDetail(id);
+        if (userIndexProductDetailVOList == null ) {
+            log.error("根据Id显示商品的详细失败");
+            throw new RuntimeException("根据Id显示商品的详细失败");
+        }
+        return Result.success(userIndexProductDetailVOList);
+    }
+    /// TODO 首页的小红心接口
+    /// TODO 搜索接口，轮播图中的了解更多和立即选购
+    /// TODO 首页要有用户头像
+    /// TODO 轮播图中的了解更多和立即选购
 }

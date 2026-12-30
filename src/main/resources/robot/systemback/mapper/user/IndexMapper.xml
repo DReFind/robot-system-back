@@ -8,11 +8,14 @@
         select id,image_url,status,def_flag from banner where status = 1 and def_flag = 1
     </select>
     <select id="product" resultType="robot.systemback.pojo.vo.UserIndexProductVO">
-        select id,product_name,category_id,product_code,price,
-               stock,product.sales,product.cover_image,product.description
-        ,specifications,product.status,product.def_flag,brand,battery_life,load_capacity,screen_size,model
-        from product
-        where status = 1 and def_flag = 1
+        SELECT id, product_name, category_id, product_code, price,
+               stock, product.sales, product.cover_image, product.description,
+               specifications, product.status, product.def_flag,
+               brand, battery_life, load_capacity, screen_size, model
+        FROM product
+        WHERE status = 1
+          AND def_flag = 1
+          AND id BETWEEN 4 AND 9;
     </select>
     <select id="userIndexProductDetail" resultType="robot.systemback.pojo.vo.UserIndexProductDetailVO">
         select id, brand,battery_life,load_capacity,screen_size,model from product

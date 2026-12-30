@@ -41,7 +41,8 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
                         "/swagger-resources/**",  // Swagger 资源
                         "/webjars/**",            // WebJars 资源
                         "/error",
-                        "/user/index/lunbo",
+                        "/user/index/lunbo",      // 轮播图接口
+                        "/register",              // 注册接口
                         "/.well-known/appspecific/com.chrome.devtools.json"
 //                        "/static/**",             // 所有静态资源
 //                        "/css/**",                // CSS 文件

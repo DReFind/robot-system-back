@@ -2,9 +2,21 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="robot.systemback.mapper.LoginMapper">
+    <insert id="register" parameterType="robot.systemback.pojo.dto.RegisterDTO">
+            insert into user (account, password,name, email, phone,role_id)
+            values (#{account}, #{password}, #{username}, #{email}, #{phone},#{roleId})
+
+    </insert>
+    <update id="setRoleId" parameterType="robot.systemback.pojo.vo.RegisterVO">
+        update user set role_id = #{roleId} where user_id = #{userId}
+    </update>
 
 
     <select id="login" resultType="robot.systemback.pojo.entity.User">
         select * from user where account = #{account} and password = #{password}
+    </select>
+    <select id="selectByAccount" resultType="robot.systemback.pojo.vo.RegisterVO">
+        select * from user where account = #{account}
+        and status = 1 and del_flag = 1
     </select>
 </mapper>

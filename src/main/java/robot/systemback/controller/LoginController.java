@@ -11,8 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 import robot.systemback.config.JwtClaimsConstant;
 import robot.systemback.config.JwtProperties;
 import robot.systemback.pojo.dto.LoginDTO;
+import robot.systemback.pojo.dto.RegisterDTO;
 import robot.systemback.pojo.entity.User;
 import robot.systemback.pojo.vo.LoginVO;
+import robot.systemback.pojo.vo.RegisterVO;
 import robot.systemback.result.Result;
 import robot.systemback.service.LoginService;
 import robot.systemback.utils.JWTUtils;
@@ -72,6 +74,17 @@ public class LoginController {
             return Result.success(loginVO);
         }
 
+    }
+    @PostMapping("/register")
+    @Operation(summary="用户角色注册")
+    public Result<RegisterVO> register(@RequestBody RegisterDTO registerDTO) {
+        log.info("注册");
+        RegisterVO registerVO = loginService.register(registerDTO);
+        if (registerVO == null) {
+            log.error("注册失败");
+            return Result.error("注册失败");
+        }
+        return Result.success(registerVO);
     }
 
 }

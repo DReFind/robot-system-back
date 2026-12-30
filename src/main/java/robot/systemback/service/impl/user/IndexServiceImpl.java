@@ -46,4 +46,14 @@ public class IndexServiceImpl implements IndexService {
         }
         return userIndexProductPhotoVO;
     }
+
+    @Override
+    public UserIndexProductDetailVO productDetail(Integer id) {
+        // 从数据库中查询商品详情
+        UserIndexProductDetailVO userIndexProductDetailVO = indexMapper.userIndexProductDetail(id);
+        if (userIndexProductDetailVO == null) {
+            throw new RuntimeException("商品详情为空");
+        }
+        return userIndexProductDetailVO;
+    }
 }

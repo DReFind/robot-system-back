@@ -1,6 +1,7 @@
 package robot.systemback.service.user;
 
 import robot.systemback.pojo.vo.BannerVO;
+import robot.systemback.pojo.vo.UserIndexProductDetailVO;
 import robot.systemback.pojo.vo.UserIndexProductPhotoVO;
 import robot.systemback.pojo.vo.UserIndexProductVO;
 
@@ -13,4 +14,6 @@ public interface IndexService {
     List<UserIndexProductVO> product();
 
     UserIndexProductPhotoVO productPhoto(Integer id);
+
+    UserIndexProductDetailVO productDetail(Integer id);
 }
