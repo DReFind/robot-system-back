@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="robot.systemback.mapper.user.CartItemMapper">
+
+    <insert id="addCartItem"
+            parameterType="robot.systemback.pojo.dto.CartItemAddDTO"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO cart_item
+            (user_id, product_id, quantity, selected, def_flag)
+        VALUES
+            (#{userId}, #{productId}, #{quantity}, #{selected}, #{defFlag})
+    </insert>
+    <update id="updateCartItem" parameterType="robot.systemback.pojo.dto.CartItemUpdateDTO">
+
+            UPDATE cart_item ci
+                INNER JOIN product p ON ci.product_id = p.id
+            SET
+                ci.quantity = #{quantity},
+                ci.selected = #{selected},
+                ci.update_time = NOW(),
+                ci.def_flag = #{defFlag}
+
+            WHERE
+                ci.id = #{cartId}
+              AND ci.def_flag = 1
+              AND p.status = 1
+              AND p.def_flag = 1
+
+    </update>
+    <update id="deleteCartItem" parameterType="java.lang.Long">
+        UPDATE cart_item
+        SET def_flag = 0
+        WHERE id = #{id}
+        AND def_flag = 1
+    </update>
+    <select id="selectById" resultType="robot.systemback.pojo.vo.CartItemAddVO">
+        select id, product_id, quantity,def_flag from cart_item where id = #{id}
+        and  def_flag = 1
+    </select>
+    <select id="selectCartItem" resultType="robot.systemback.pojo.vo.CartItemSelectVO">
+        SELECT
+            c.id AS cartId,
+            c.product_id AS productId,
+            c.quantity,
+            c.selected,
+            p.product_name AS productName,
+            p.cover_image AS coverImage,
+            p.brand,
+            p.model,
+            p.price,
+            p.stock
+        FROM cart_item c
+                 LEFT JOIN product p ON c.product_id = p.id
+        WHERE c.def_flag = 1
+    </select>
+</mapper>

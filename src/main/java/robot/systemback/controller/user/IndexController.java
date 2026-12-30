@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import robot.systemback.pojo.entity.Product;
 import robot.systemback.pojo.vo.BannerVO;
 import robot.systemback.pojo.vo.UserIndexProductDetailVO;
 import robot.systemback.pojo.vo.UserIndexProductPhotoVO;
@@ -75,7 +76,20 @@ public class IndexController {
         return Result.success(userIndexProductDetailVOList);
     }
     /// TODO 首页的小红心接口
-    /// TODO 搜索接口，轮播图中的了解更多和立即选购
-    /// TODO 首页要有用户头像
     /// TODO 轮播图中的了解更多和立即选购
+    @GetMapping("/search")
+    @Operation(summary = "搜索商品")
+    public Result<List<Product>> search(@RequestParam String keyword) {
+        log.info("搜索商品");
+        if(keyword == null || keyword.isEmpty()){
+            log.error("搜索关键词为空");
+            return Result.error("搜索关键词为空");
+        }
+        List<Product> productVOList = indexService.search(keyword);
+        if (productVOList == null || productVOList.isEmpty()) {
+            log.error("搜索商品失败");
+            return Result.error("搜索商品失败");
+        }
+        return Result.success(productVOList);
+    }
 }

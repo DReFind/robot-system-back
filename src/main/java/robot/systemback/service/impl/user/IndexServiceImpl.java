@@ -3,6 +3,7 @@ package robot.systemback.service.impl.user;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import robot.systemback.mapper.user.IndexMapper;
+import robot.systemback.pojo.entity.Product;
 import robot.systemback.pojo.vo.BannerVO;
 import robot.systemback.pojo.vo.UserIndexProductDetailVO;
 import robot.systemback.pojo.vo.UserIndexProductPhotoVO;
@@ -55,5 +56,11 @@ public class IndexServiceImpl implements IndexService {
             throw new RuntimeException("商品详情为空");
         }
         return userIndexProductDetailVO;
+    }
+
+    @Override
+    public List<Product> search(String keyword) {
+        List<Product> productList = indexMapper.search(keyword);
+        return productList;
     }
 }

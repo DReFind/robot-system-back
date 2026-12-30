@@ -28,4 +28,7 @@
         select id,cover_image,status,def_flag from product
         where id = #{id} and status = 1 and def_flag = 1
     </select>
+    <select id="search" resultType="robot.systemback.pojo.entity.Product">
+        select * from product where product_name like concat('%',#{keyword},'%') and status = 1 and def_flag = 1
+    </select>
 </mapper>

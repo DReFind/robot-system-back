@@ -1,6 +1,7 @@
 package robot.systemback.mapper.user;
 
 import org.apache.ibatis.annotations.Mapper;
+import robot.systemback.pojo.entity.Product;
 import robot.systemback.pojo.vo.BannerVO;
 import robot.systemback.pojo.vo.UserIndexProductDetailVO;
 import robot.systemback.pojo.vo.UserIndexProductPhotoVO;
@@ -17,4 +18,6 @@ public interface IndexMapper {
     UserIndexProductDetailVO userIndexProductDetail(long id);
 
     UserIndexProductPhotoVO productPhoto(Integer id);
+
+    List<Product> search(String keyword);
 }
