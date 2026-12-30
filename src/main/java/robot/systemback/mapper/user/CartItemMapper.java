@@ -2,7 +2,6 @@ package robot.systemback.mapper.user;
 
 import org.apache.ibatis.annotations.Mapper;
 import robot.systemback.pojo.dto.CartItemAddDTO;
-import robot.systemback.pojo.dto.CartItemSelectDTO;
 import robot.systemback.pojo.dto.CartItemUpdateDTO;
 import robot.systemback.pojo.vo.CartItemAddVO;
 import robot.systemback.pojo.vo.CartItemSelectVO;
@@ -19,5 +18,5 @@ public interface CartItemMapper {
 
     int updateCartItem(CartItemUpdateDTO cartItemUpdateDTO);
 
-    int deleteCartItem(Long id);
+    int deleteCartItem(Long id, Long userId);
 }

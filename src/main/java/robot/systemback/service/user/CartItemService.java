@@ -15,5 +15,5 @@ public interface CartItemService {
 
     int updateCartItem(CartItemUpdateDTO cartItemUpdateDTO);
 
-    int deleteCartItem(Long id);
+    int deleteCartItem(Long id,Long userId);
 }

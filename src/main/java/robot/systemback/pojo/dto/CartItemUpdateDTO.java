@@ -11,6 +11,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CartItemUpdateDTO {
+    private Long userId;
     private Long cartId;
     private Integer productId;
     private Integer selected;

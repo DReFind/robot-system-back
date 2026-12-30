@@ -19,8 +19,9 @@ import robot.systemback.service.user.CartItemService;
 import java.util.List;
 
 @Data
-@RestController("/cartItem")
+@RestController
 @Controller
+@RequestMapping("/cartItem")
 @Tag(name = "购物车接口")
 @Slf4j
 public class CartItemController {
@@ -59,9 +60,9 @@ public class CartItemController {
     }
     @PostMapping("/delete")
     @Operation(summary = "删除购物车")
-    public Result<String> deleteCartItem(@RequestParam("id") Long id) {
+    public Result<String> deleteCartItem(@RequestParam("id") Long id,@RequestParam("userId") Long userId) {
         log.info("删除购物车，购物车id：{}", id);
-        int rows = cartItemService.deleteCartItem(id);
+        int rows = cartItemService.deleteCartItem(id,userId);
         if (rows==0) {
             return Result.error("删除购物车失败");
         }

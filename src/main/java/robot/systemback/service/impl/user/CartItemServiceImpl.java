@@ -38,6 +38,8 @@ public class CartItemServiceImpl implements CartItemService {
            Double price= Double.valueOf(cartItemSelectVO.getPrice());
             Double total=cartItemSelectVO.getQuantity()*price;
             cartItemSelectVO.setSubtotal(String.valueOf(total));
+            long userId = (long) BaseContext.get("userId");
+            cartItemSelectVO.setUserId(userId);
         }
         if (cartItemSelectVOList == null) {
             return null;
@@ -47,11 +49,13 @@ public class CartItemServiceImpl implements CartItemService {
 
     @Override
     public int updateCartItem(CartItemUpdateDTO cartItemUpdateDTO) {
+        long userId = (long) BaseContext.get("userId");
+        cartItemUpdateDTO.setUserId(userId);
         return cartItemMapper.updateCartItem(cartItemUpdateDTO);
     }
 
     @Override
-    public int deleteCartItem(Long id) {
-        return cartItemMapper.deleteCartItem(id);
+    public int deleteCartItem(Long id,Long userId) {
+        return cartItemMapper.deleteCartItem(id,userId);
     }
 }

@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CartItemSelectVO {
+    private Long userId;
     private Long cartId;
     private Integer productId;
     private String productName;
