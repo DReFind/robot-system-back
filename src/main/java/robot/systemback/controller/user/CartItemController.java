@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+import robot.systemback.config.BaseContext;
 import robot.systemback.pojo.dto.CartItemAddDTO;
 import robot.systemback.pojo.dto.CartItemSelectDTO;
 import robot.systemback.pojo.dto.CartItemUpdateDTO;
@@ -58,15 +59,29 @@ public class CartItemController {
         }
         return Result.success("更新购物车成功");
     }
-    @PostMapping("/delete")
-    @Operation(summary = "删除购物车")
-    public Result<String> deleteCartItem(@RequestParam("id") Long id,@RequestParam("userId") Long userId) {
-        log.info("删除购物车，购物车id：{}", id);
-        int rows = cartItemService.deleteCartItem(id,userId);
-        if (rows==0) {
-            return Result.error("删除购物车失败");
-        }
-        return Result.success("删除购物车成功");
+//    @PostMapping("/delete")
+//    @Operation(summary = "删除购物车")
+//    public Result<String> deleteCartItem(@RequestParam("id") Long id,@RequestParam("userId") Long userId) {
+//        log.info("删除购物车，购物车id：{}", id);
+//        int rows = cartItemService.deleteCartItem(id,userId);
+//        if (rows==0) {
+//            return Result.error("删除购物车失败");
+//        }
+//        return Result.success("删除购物车成功");
+//    }
+@PostMapping("/delete")
+@Operation(summary = "删除购物车")
+public Result<String> deleteCartItem(@RequestParam("id") Long id) {
+
+    Long userId = (Long) BaseContext.get("userId");
+
+    int rows = cartItemService.deleteCartItem(id, userId);
+
+    if (rows == 0) {
+        return Result.error("删除购物车失败");
     }
+
+    return Result.success("删除购物车成功");
+}
 
 }
