@@ -40,9 +40,9 @@ public class CartItemController {
     // 查询购物车
     @GetMapping("/select")
     @Operation(summary = "查询购物车")
-    public Result<List<CartItemSelectVO>> selectCartItem() {
-         log.info("查询购物车");
-         List<CartItemSelectVO> cartItemSelectVOList = cartItemService.selectCartItem();
+    public Result<List<CartItemSelectVO>> selectCartItem(@RequestParam("userId") Long userId) {
+         log.info("查询购物车，用户id：{}", userId);
+         List<CartItemSelectVO> cartItemSelectVOList = cartItemService.selectCartItem(userId);
          if (cartItemSelectVOList==null) {
              return Result.error("查询购物车失败");
          }

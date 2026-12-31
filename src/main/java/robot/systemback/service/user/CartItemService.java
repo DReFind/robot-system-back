@@ -11,7 +11,7 @@ public interface CartItemService {
 
     CartItemAddVO addCartItem(CartItemAddDTO cartItemAddDTO);
 
-    List<CartItemSelectVO> selectCartItem();
+    List<CartItemSelectVO> selectCartItem(Long userId);
 
     int updateCartItem(CartItemUpdateDTO cartItemUpdateDTO);
 

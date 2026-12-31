@@ -31,14 +31,14 @@ public class CartItemServiceImpl implements CartItemService {
     }
 
     @Override
-    public List<CartItemSelectVO> selectCartItem()
+    public List<CartItemSelectVO> selectCartItem(Long userId)
     {
-        List<CartItemSelectVO> cartItemSelectVOList = cartItemMapper.selectCartItem();
+        List<CartItemSelectVO> cartItemSelectVOList = cartItemMapper.selectCartItem(userId);
         for (CartItemSelectVO cartItemSelectVO : cartItemSelectVOList) {
            Double price= Double.valueOf(cartItemSelectVO.getPrice());
             Double total=cartItemSelectVO.getQuantity()*price;
             cartItemSelectVO.setSubtotal(String.valueOf(total));
-            long userId = (long) BaseContext.get("userId");
+            //long userId = (long) BaseContext.get("userId");
             cartItemSelectVO.setUserId(userId);
         }
         if (cartItemSelectVOList == null) {

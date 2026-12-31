@@ -14,7 +14,7 @@ public interface CartItemMapper {
 
     CartItemAddVO selectById(Long id);
 
-    List<CartItemSelectVO> selectCartItem();
+    List<CartItemSelectVO> selectCartItem(Long userId);
 
     int updateCartItem(CartItemUpdateDTO cartItemUpdateDTO);
 
