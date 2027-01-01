@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="robot.systemback.mapper.user.ProductCategoryMapper">
+
+    <select id="list" resultType="robot.systemback.pojo.vo.ProductCategoryListVO">
+        select id,category_name from product_category where def_flag=1
+        and status=1
+    </select>
+    <select id="detail" resultType="robot.systemback.pojo.entity.Product">
+        select id, product_name, category_id,
+               merchant_id, product_code, brand,
+               battery_life, load_capacity, price,
+               model, screen_size, stock, sales,
+               cover_image, description,
+               specifications, status, created_by,
+               create_time, update_time, def_flag
+
+        from product where category_id=#{id}
+        and status=1
+    </select>
+</mapper>

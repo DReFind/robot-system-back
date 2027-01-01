@@ -75,7 +75,7 @@ public class IndexController {
         }
         return Result.success(userIndexProductDetailVOList);
     }
-    /// TODO 首页的小红心接口
+
     /// TODO 轮播图中的了解更多和立即选购
     @GetMapping("/search")
     @Operation(summary = "搜索商品")
